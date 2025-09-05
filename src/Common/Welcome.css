@@ -1,0 +1,45 @@
+.welceome_main{
+    background-image: url(/images/Welcome_back.svg);
+    background-size: cover;
+    height: 100svh;
+    width: 100%;
+}
+
+.login_logo {
+  position: absolute;
+  top: 80px;
+  width: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.welcome_content {
+  position: absolute;
+  bottom: 0px;
+  width: 100%;
+  margin: auto;
+  padding: 30px;
+  padding-bottom: 40px;
+  padding-top: 50px;
+  background: linear-gradient(0deg, #fff 57.42%, rgba(255, 255, 255, 0) 100%);
+}
+
+.welcome_content h3 {
+  color: #000;
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: normal;
+  padding-bottom: 5px;
+  line-height: normal; /* 118.75% */
+  letter-spacing: -1.28px;
+  width: max-content;
+  text-align: center;
+  margin: auto;
+  padding-top: 30px;
+}
+
+.welcome_content h3 span {
+  color: #2832e3;
+}

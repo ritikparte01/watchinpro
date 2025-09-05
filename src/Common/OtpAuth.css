@@ -1,0 +1,115 @@
+.otp_auth_main {
+  padding: 30px;
+  height: 100svh;
+  position: relative;
+}
+
+.back_arrow {
+  margin-bottom: 10px;
+}
+
+.otp_auth_main h3 {
+  color: #37343d;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: -0.48px;
+  padding-bottom: 10px;
+}
+
+.otp_auth_main p {
+  color: var(--gray-80, #9b9b9b);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: -0.28px;
+  width: 90%;
+}
+
+.otp_form {
+  padding-top: 20px;
+}
+
+.otp_form label {
+  color: #37343d;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: -0.28px;
+  padding-top: 10px;
+  display: block;
+}
+
+.disabled_btn {
+  pointer-events: none;
+}
+
+.error_input {
+  border: 2px solid red;
+}
+
+.shake {
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.error_text {
+  color: red;
+  font-size: 0.9em;
+  margin-top: 4px;
+  display: block;
+}
+
+.otp_inputs {
+  margin-top: 30px;
+}
+
+.otp_inputs input {
+  aspect-ratio: 1/1;
+  border: 1px solid #c4c4c4;
+  width: 53px;
+}
+
+.counter_text {
+  color: var(--gray-80, #9b9b9b);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: -0.28px;
+  padding-top: 20px;
+  display: block;
+}
+
+.reset_btn {
+  color: var(--Primary, #2832e3);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: -0.28px;
+  padding-top: 20px;
+}
