@@ -16,6 +16,7 @@
     "@capacitor/ios": "^7.4.3",
     "@reduxjs/toolkit": "^2.9.0",
     "@tailwindcss/vite": "^4.1.13",
+    "firebase": "^12.2.1",
     "flyonui": "^2.4.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",

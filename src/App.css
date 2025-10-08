@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Signika+Negative:wght@300..700&display=swap');
+
 
 body {
   font-family: "Be Vietnam Pro", sans-serif;
@@ -31,6 +33,8 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 100svh;
+  position: relative;
+  z-index: 99;
 }
 
 .route_loader img {
@@ -63,4 +67,44 @@ input{
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
+}
+
+
+#recaptcha-container .grecaptcha-badge{
+    position: fixed;
+    bottom: 100px;
+    right: 50%;
+}
+
+
+.user_text{
+  width: 80%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 20px 0;
+}
+
+.user_text p{
+  color: #37343d;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  font-family: "Signika Negative", sans-serif;
+}
+
+.user_text span{
+  color: #a79bbe;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: normal;
+   font-family: "Signika Negative", sans-serif;
 }

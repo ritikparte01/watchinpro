@@ -18,7 +18,7 @@ function Login() {
           Effortless guest logging. <span>Maximum safety.</span>
         </p>
         <button
-          class="btn btn-gradient btn-primary w-100 login_btn"
+          className="btn btn-gradient btn-primary w-100 login_btn"
           onClick={handleLogin}
         >
           Login

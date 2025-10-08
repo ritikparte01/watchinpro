@@ -8,6 +8,8 @@ import RouteLoader from "./Components/RouteLoader";
 import Login from "./Common/Login";
 import OtpAuth from "./Common/OtpAuth";
 import Welcome from "./Common/Welcome";
+import GuardHome from "./Guard/Home";
+import ResidentHome from "./Resident/Home";
 
 function AppContent() {
   const [showRouteLoader, setShowRouteLoader] = useState(false);
@@ -26,6 +28,8 @@ function AppContent() {
         <Route path="/" element={<Login />} />
         <Route path="/otp-auth" element={<OtpAuth />} />
         <Route path="/welcome" element={<Welcome />} />
+        <Route path="/guard/home" element={<GuardHome />} />
+        <Route path="/resident/home" element={<ResidentHome />} />
       </Routes>
     </>
   );

@@ -1,14 +1,18 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from 'react-redux';
+import { setCurrentUser } from '../redux/store';
 import "./OtpAuth.css";
 
 const OtpAuth = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [mobile, setMobile] = useState("");
   const [showOtp, setShowOtp] = useState(false);
   const [otp, setOtp] = useState(["", "", "", ""]);
   const [counter, setCounter] = useState(30);
   const otpRefs = [useRef(), useRef(), useRef(), useRef()];
+  const users = useSelector(state => state.users.list);
 
   const isValid = mobile.length === 10;
 
@@ -52,6 +56,14 @@ const OtpAuth = () => {
   };
   
     const handleOtp = () => {
+      // Dynamic user lookup
+
+      const user = users.find(u => u.mobile === mobile);
+      if (user) {
+        dispatch(setCurrentUser(user));
+      } else {
+        dispatch(setCurrentUser({ mobile, type: 'guest', name: 'Guest User' }));
+      }
       navigate("/welcome");
     };
 
