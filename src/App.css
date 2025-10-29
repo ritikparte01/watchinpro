@@ -108,3 +108,87 @@ input{
   letter-spacing: normal;
    font-family: "Signika Negative", sans-serif;
 }
+
+
+.home_grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.grid_box{
+  background: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+
+.grid_box svg{
+  width: 40px;
+  height: 40px;
+  background-color: #DFEEFF;
+  border-radius: 50%;
+  padding: 10px;
+}
+
+.recent_visiters{ 
+  padding: 20px;
+}
+
+.visiter_heading{
+  color: #000;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: normal;
+   margin-bottom: 10px;
+}
+
+.visiter_item{
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 5px;
+  width: 99%;
+  margin: auto;
+  height: max-content;
+  padding: 10px 0;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.visiter_item svg{
+  width: 20px;
+  height: 20px;
+  margin: 10px;
+}
+
+.visiter_icon_text{
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.visiter_icon_text p{
+  display: block;
+  font-size: 14px;
+  color: #000;
+  font-weight: bold;
+}
+
+.visiter_icon_text span{
+  display: block;
+  font-size: 12px;
+  color: #a79bbe;
+}
