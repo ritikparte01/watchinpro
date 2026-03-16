@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from 'react-redux';
 import { setCurrentUser } from '../redux/store';
+import { supabase } from '../supabase';
 import "./OtpAuth.css";
 
 const OtpAuth = () => {
@@ -9,9 +10,11 @@ const OtpAuth = () => {
   const dispatch = useDispatch();
   const [mobile, setMobile] = useState("");
   const [showOtp, setShowOtp] = useState(false);
-  const [otp, setOtp] = useState(["", "", "", ""]);
-  const [counter, setCounter] = useState(30);
-  const otpRefs = [useRef(), useRef(), useRef(), useRef()];
+  const [otp, setOtp] = useState(["", "", "", "", "", ""]);
+  const [counter, setCounter] = useState(60);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+  const otpRefs = [useRef(), useRef(), useRef(), useRef(), useRef(), useRef()];
   const users = useSelector(state => state.users.list);
 
   const isValid = mobile.length === 10;
@@ -24,17 +27,28 @@ const OtpAuth = () => {
     return () => clearInterval(timer);
   }, [showOtp, counter]);
 
-  const handleSendOtp = (e) => {
-    e.preventDefault();
+  const handleSendOtp = async (e) => {
+    e?.preventDefault();
+    setErrorMsg("");
     if (isValid) {
-      setShowOtp(true);
-      setCounter(30); // Reset counter on send
+      setIsLoading(true);
+      const { data, error } = await supabase.auth.signInWithOtp({
+        phone: `+91${mobile}`,
+      });
+      setIsLoading(false);
+
+      if (error) {
+        setErrorMsg(error.message);
+      } else {
+        setShowOtp(true);
+        setCounter(30); // Reset counter on send
+      }
     }
   };
 
   const handleResend = () => {
     setCounter(30);
-    // Add resend OTP logic here
+    handleSendOtp();
   };
 
   const handleOtpChange = (e, idx) => {
@@ -54,18 +68,36 @@ const OtpAuth = () => {
       otpRefs[idx - 1].current.focus();
     }
   };
-  
-    const handleOtp = () => {
-      // Dynamic user lookup
 
-      const user = users.find(u => u.mobile === mobile);
-      if (user) {
-        dispatch(setCurrentUser(user));
-      } else {
-        dispatch(setCurrentUser({ mobile, type: 'guest', name: 'Guest User' }));
-      }
-      navigate("/welcome");
-    };
+  const handleOtp = async () => {
+    const otpCode = otp.join("");
+    if (otpCode.length !== 6) return;
+
+    setErrorMsg("");
+    setIsLoading(true);
+
+    const { data, error } = await supabase.auth.verifyOtp({
+      phone: `+91${mobile}`,
+      token: otpCode,
+      type: 'sms'
+    });
+
+    setIsLoading(false);
+
+    if (error) {
+      setErrorMsg(error.message);
+      return;
+    }
+
+    // Dynamic user lookup
+    const user = users.find(u => u.mobile === mobile);
+    if (user) {
+      dispatch(setCurrentUser(user));
+    } else {
+      dispatch(setCurrentUser({ mobile, type: 'guest', name: 'Guest User' }));
+    }
+    navigate("/welcome");
+  };
 
   return (
     <div className="otp_auth_main">
@@ -91,9 +123,8 @@ const OtpAuth = () => {
           <form className="otp_form" onSubmit={handleSendOtp}>
             <input
               type="number"
-              className={`input max-w-sm${
-                !isValid && mobile.length > 0 ? " error_input shake" : ""
-              }`}
+              className={`input max-w-sm${!isValid && mobile.length > 0 ? " error_input shake" : ""
+                }`}
               aria-label="input"
               inputMode="numeric"
               value={mobile}
@@ -112,8 +143,9 @@ const OtpAuth = () => {
               }}
               type="submit"
             >
-              Send OTP
+              {isLoading ? "Sending..." : "Send OTP"}
             </button>
+            {errorMsg && !showOtp && <p className="error_text" style={{ marginTop: '10px' }}>{errorMsg}</p>}
           </form>
         </>
       ) : (
@@ -126,7 +158,7 @@ const OtpAuth = () => {
             viewBox="0 0 10 15"
             fill="none"
             style={{ cursor: "pointer" }}
-              onClick={() => setShowOtp(false)}
+            onClick={() => setShowOtp(false)}
           >
             <path
               d="M4.05334 7L8.77334 2.28C9.02167 2.03018 9.16106 1.69225 9.16106 1.34C9.16106 0.98775 9.02167 0.649814 8.77334 0.399998C8.64939 0.275026 8.50192 0.175834 8.33944 0.108142C8.17696 0.0404506 8.00269 0.00559998 7.82667 0.00559998C7.65066 0.00559998 7.47638 0.0404506 7.3139 0.108142C7.15142 0.175834 7.00396 0.275026 6.88001 0.399998L1.22667 6.05333C1.1017 6.17728 1.00251 6.32475 0.934818 6.48723C0.867127 6.64971 0.832275 6.82398 0.832275 7C0.832275 7.17601 0.867127 7.35029 0.934818 7.51277C1.00251 7.67525 1.1017 7.82271 1.22667 7.94666L6.88001 13.6667C7.00459 13.7902 7.15235 13.888 7.3148 13.9544C7.47725 14.0207 7.6512 14.0543 7.82667 14.0533C8.00215 14.0543 8.1761 14.0207 8.33855 13.9544C8.501 13.888 8.64875 13.7902 8.77334 13.6667C9.02167 13.4168 9.16106 13.0789 9.16106 12.7267C9.16106 12.3744 9.02167 12.0365 8.77334 11.7867L4.05334 7Z"
@@ -134,7 +166,7 @@ const OtpAuth = () => {
             />
           </svg>
           <h3>OTP Verification 🔐</h3>
-          <p>We’ve sent a 4-digit code to ***678</p>
+          <p>We’ve sent a 6-digit verification code to +91 ******{mobile.slice(-4)}</p>
           <p>Enter it below to continue.</p>
           <div className="flex space-x-3 otp_inputs" data-pin-input>
             {otp.map((digit, idx) => (
@@ -162,19 +194,19 @@ const OtpAuth = () => {
             </button>
           )}
           <button
-            className={`continue_btn${
-              otp.some((digit) => digit === "") ? " disabled_btn" : ""
-            }`}
+            className={`continue_btn${otp.some((digit) => digit === "") ? " disabled_btn" : ""
+              }`}
             disabled={otp.some((digit) => digit === "")}
             style={{
               opacity: otp.some((digit) => digit === "") ? 0.5 : 1,
               cursor: otp.some((digit) => digit === "") ? "not-allowed" : "pointer",
             }}
-                type="submit"
-                  onClick={handleOtp}
+            type="submit"
+            onClick={handleOtp}
           >
-            Continue
+            {isLoading ? "Verifying..." : "Continue"}
           </button>
+          {errorMsg && showOtp && <p className="error_text" style={{ marginTop: '10px' }}>{errorMsg}</p>}
         </div>
       )}
     </div>
