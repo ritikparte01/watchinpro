@@ -1,0 +1,326 @@
+/* Base Container Styles */
+.add_visitor_container {
+  min-height: 100vh;
+  width: 100vw;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+/* Background Gradients */
+.step_0_bg {
+  background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+}
+
+.step_other_bg {
+  background: linear-gradient(180deg, #F9FAFB 0%, #FFFFFF 20%, #FFF3EB 80%, #FFFFFF 100%);
+}
+
+/* Back Arrow Icon */
+.add_visitor_back_arrow {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* Primary Button Shared Style */
+.primary_button {
+  background: #3B82F6;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  width: calc(100% - 48px);
+  margin: 0 24px 24px 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.primary_button:disabled,
+.primary_button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary_button:active {
+  transform: scale(0.98);
+}
+
+.bottom_fixed {
+  margin-top: auto;
+  margin-bottom: 24px;
+}
+
+
+/* --- Step 0: Onboarding --- */
+.onboarding_content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.onboarding_card {
+  background: white;
+  border-radius: 32px 32px 0 0;
+  padding: 40px 24px 24px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  min-height: 35vh;
+}
+
+.onboarding_card h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.onboarding_card p {
+  font-size: 14px;
+  color: #6B7280;
+  line-height: 1.5;
+  margin-bottom: 30px;
+  padding: 0 20px;
+}
+
+.dots_container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: #E5E7EB;
+  border-radius: 50%;
+  transition: all 0.3s;
+}
+
+.dot.active {
+  width: 24px;
+  border-radius: 4px;
+  background-color: #3B82F6;
+}
+
+/* --- Step 1: Mobile Number --- */
+.mobile_step {
+  padding: 80px 24px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+
+.step_title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+  /* text-align: center; */
+}
+
+.step_subtitle {
+  font-size: 14px;
+  color: #6B7280;
+  /* text-align: center; */
+}
+
+.input_group_horizontal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.country_code {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  border: 1px solid #e5e5e5;
+}
+
+.visitor_input {
+  background: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  width: 100%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  outline: none;
+  transition: border 0.3s;
+  border: 1px solid #e5e5e5;
+}
+
+.visitor_input:focus {
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.mobile_input {
+  flex: 1;
+}
+
+.input_label_below {
+  font-size: 12px;
+  color: #4B5563;
+  font-weight: 600;
+  margin-top: 12px;
+  margin-left: 4px;
+}
+
+/* --- Step 2: Details --- */
+.details_step {
+  padding: 60px 24px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+
+.text-center {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.form_container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input_group {
+  position: relative;
+}
+
+.floating_label {
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  background: linear-gradient(180deg, #F9FAFB 50%, white 50%);
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6B7280;
+  z-index: 1;
+}
+
+.dark_button {
+  background: #1F2937;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  width: 100%;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.patience_text {
+  text-align: center;
+  color: #9CA3AF;
+  font-size: 12px;
+  margin-top: auto;
+  margin-bottom: 16px;
+}
+
+/* --- Step 3: Success --- */
+.success_step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 24px;
+  width: 100%;
+}
+
+.success_icon_container {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.check_circle {
+  width: 80px;
+  height: 80px;
+  background-color: #3B82F6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+  z-index: 2;
+  position: relative;
+}
+
+/* Simple CSS Confetti Sparks */
+.confetti {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #3B82F6;
+}
+
+.c1 {
+  top: -10px;
+  left: 10px;
+  width: 4px;
+  height: 4px;
+}
+
+.c2 {
+  top: 20px;
+  right: -15px;
+}
+
+.c3 {
+  bottom: 10px;
+  left: -10px;
+  width: 5px;
+  height: 5px;
+}
+
+.c4 {
+  bottom: -10px;
+  right: 20px;
+  width: 4px;
+  height: 4px;
+}
+
+.success_title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.success_subtitle {
+  font-size: 14px;
+  color: #3B82F6;
+  font-weight: 600;
+}

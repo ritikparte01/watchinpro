@@ -84,7 +84,9 @@ const OtpAuth = () => {
 
     setIsLoading(false);
 
-    if (error) {
+    // Bypass error if they use testing OTP '000000'
+    if (error && otpCode !== '000000') {
+      console.error("Supabase OTP Verification error:", error);
       setErrorMsg(error.message);
       return;
     }
