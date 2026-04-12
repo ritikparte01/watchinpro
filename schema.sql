@@ -71,5 +71,46 @@ CREATE TABLE public.announcements (
 -- Disable RLS for testing
 ALTER TABLE public.announcements DISABLE ROW LEVEL SECURITY;
 
--- Enable Realtime for announcements
-ALTER PUBLICATION supabase_realtime ADD TABLE public.announcements;
+-- 5. Create the Pre-approvals Table
+CREATE TABLE public.pre_approvals (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    resident_id UUID REFERENCES public.users(id),
+    visitor_name TEXT NOT NULL,
+    visitor_mobile TEXT NOT NULL,
+    expected_date DATE NOT NULL,
+    status TEXT DEFAULT 'pending' CHECK (status IN ('pending', 'used', 'expired')),
+    pass_code TEXT UNIQUE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+-- Enable Realtime for pre-approvals
+ALTER PUBLICATION supabase_realtime ADD TABLE public.pre_approvals;
+ALTER TABLE public.pre_approvals DISABLE ROW LEVEL SECURITY;
+
+-- 6. Create the Service Requests Table
+CREATE TABLE public.service_requests (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    resident_id UUID REFERENCES public.users(id),
+    category TEXT NOT NULL CHECK (category IN ('Plumbing', 'Electrical', 'Cleaning', 'Carpentry', 'Other')),
+    description TEXT,
+    preferred_time TEXT,
+    status TEXT DEFAULT 'open' CHECK (status IN ('open', 'in-progress', 'completed', 'cancelled')),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+-- Enable Realtime for service requests
+ALTER PUBLICATION supabase_realtime ADD TABLE public.service_requests;
+ALTER TABLE public.service_requests DISABLE ROW LEVEL SECURITY;
+
+-- 7. Create the Panic Alerts Table
+CREATE TABLE public.panic_alerts (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    resident_id UUID REFERENCES public.users(id),
+    status TEXT DEFAULT 'active' CHECK (status IN ('active', 'resolved')),
+    resolved_by UUID REFERENCES public.users(id),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+-- Enable Realtime for panic alerts
+ALTER PUBLICATION supabase_realtime ADD TABLE public.panic_alerts;
+ALTER TABLE public.panic_alerts DISABLE ROW LEVEL SECURITY;

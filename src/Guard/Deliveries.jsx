@@ -23,6 +23,7 @@ const Deliveries = () => {
       flat_number: flatNumber,
       courier: courier || 'Unknown Courier',
       status: 'Waiting',
+      timestamp: new Date().toISOString(),
     }).select();
 
     if (error) {

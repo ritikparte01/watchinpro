@@ -1,5 +1,6 @@
 {
-  "appId": "watchin.app",
-  "appName": "watchinapp",
-  "webDir": "dist"
+  "appId": "com.watchinpro.app",
+  "appName": "WatchInPro",
+  "webDir": "dist",
+  "bundledWebRuntime": false
 }

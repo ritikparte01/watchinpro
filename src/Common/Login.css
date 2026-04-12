@@ -11,7 +11,7 @@
   width: 100%;
   margin: auto;
   padding: 30px;
-  padding-bottom: 10px;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
   background: linear-gradient(0deg, #fff 57.42%, rgba(255, 255, 255, 0) 100%);
 }
 
@@ -64,7 +64,7 @@
 
 .login_logo {
   position: absolute;
-  top: 80px;
+  top: calc(80px + env(safe-area-inset-top));
   width: 30%;
   left: 50%;
   transform: translate(-50%, -50%);

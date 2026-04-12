@@ -2,7 +2,10 @@ import { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { supabase } from "./supabase";
-import { setUsers, setVisitors, setDeliveries, setAnnouncements } from "./redux/store";
+import { 
+  setUsers, setVisitors, setDeliveries, setAnnouncements, 
+  setPreApprovals, setServiceRequests, setPanicAlerts 
+} from "./redux/store";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "/vite.svg";
 import "./App.css";
@@ -15,7 +18,11 @@ import GuardHome from "./Guard/Home";
 import AddVisitor from "./Guard/AddVisitor";
 import VisitorDetails from "./Guard/VisitorDetails";
 import Deliveries from "./Guard/Deliveries";
+import GuardAnnounce from "./Guard/Announce";
+import VerifyPass from "./Guard/VerifyPass";
 import ResidentHome from "./Resident/Home";
+import PreApprove from "./Resident/PreApprove";
+import ServiceRequest from "./Resident/ServiceRequest";
 import Profile from "./Common/Profile";
 
 function SupabaseSync() {
@@ -58,6 +65,15 @@ function SupabaseSync() {
 
       const { data: aData } = await supabase.from('announcements').select('*').order('timestamp', { ascending: false });
       if (aData) dispatch(setAnnouncements(aData));
+
+      const { data: pData } = await supabase.from('pre_approvals').select('*').order('created_at', { ascending: false });
+      if (pData) dispatch(setPreApprovals(pData));
+
+      const { data: sData } = await supabase.from('service_requests').select('*').order('created_at', { ascending: false });
+      if (sData) dispatch(setServiceRequests(sData));
+
+      const { data: panicData } = await supabase.from('panic_alerts').select('*').order('created_at', { ascending: false });
+      if (panicData) dispatch(setPanicAlerts(panicData));
     };
     fetchData();
 
@@ -109,11 +125,32 @@ function SupabaseSync() {
         if (data) dispatch(setAnnouncements(data));
       }).subscribe();
 
+    const preApprovalsSub = supabase.channel('public:pre_approvals')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'pre_approvals' }, async () => {
+        const { data } = await supabase.from('pre_approvals').select('*').order('created_at', { ascending: false });
+        if (data) dispatch(setPreApprovals(data));
+      }).subscribe();
+
+    const serviceRequestsSub = supabase.channel('public:service_requests')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'service_requests' }, async () => {
+        const { data } = await supabase.from('service_requests').select('*').order('created_at', { ascending: false });
+        if (data) dispatch(setServiceRequests(data));
+      }).subscribe();
+
+    const panicAlertsSub = supabase.channel('public:panic_alerts')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'panic_alerts' }, async () => {
+        const { data } = await supabase.from('panic_alerts').select('*').order('created_at', { ascending: false });
+        if (data) dispatch(setPanicAlerts(data));
+      }).subscribe();
+
     return () => {
       supabase.removeChannel(usersSub);
       supabase.removeChannel(visitorsSub);
       supabase.removeChannel(deliveriesSub);
       supabase.removeChannel(announcementsSub);
+      supabase.removeChannel(preApprovalsSub);
+      supabase.removeChannel(serviceRequestsSub);
+      supabase.removeChannel(panicAlertsSub);
     };
   }, [dispatch]);
 
@@ -142,7 +179,11 @@ function AppContent() {
         <Route path="/guard/add-visitor" element={<AddVisitor />} />
         <Route path="/guard/visitor/:id" element={<VisitorDetails />} />
         <Route path="/guard/deliveries" element={<Deliveries />} />
+        <Route path="/guard/announce" element={<GuardAnnounce />} />
+        <Route path="/guard/verify-pass" element={<VerifyPass />} />
         <Route path="/resident/home" element={<ResidentHome />} />
+        <Route path="/resident/pre-approve" element={<PreApprove />} />
+        <Route path="/resident/service-request" element={<ServiceRequest />} />
         <Route path="/profile" element={<Profile />} />
       </Routes>
     </>
